@@ -109,7 +109,7 @@ Derive the naming variables from the configuration name:
 
 Run the scaffold:
 ```bash
-dagger call -m github.com/stuttgart-things/blueprints/crossplane-configuration@v1.40.0 create \
+dagger call -m github.com/stuttgart-things/blueprints/crossplane-configuration@v3.12.4 create \
   --name "<name>" \
   --defaults-file .configuration-defaults.yaml \
   --variables="name=<name>,kind=<Kind>,xrdSingular=<singular>,xrdPlural=<plural>,claimName=<Kind>Claim" \

@@ -48,10 +48,10 @@ func (m *Dagger) DeployCiliumChart(
 	stateValues string,
 ) error {
 	return dag.
-		KubernetesDeployment().
+		Helm().
 		DeployMicroservices(
 			ctx,
-			dagger.KubernetesDeploymentDeployMicroservicesOpts{
+			dagger.HelmDeployMicroservicesOpts{
 				HelmfileRefs: helmfileRef,
 				KubeConfig:   kubeConfig,
 				StateValues:  stateValues,

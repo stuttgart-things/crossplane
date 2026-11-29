@@ -37,10 +37,10 @@ func (m *Dagger) DeployCrossplaneChart(
 	stateValues string,
 ) error {
 	return dag.
-		KubernetesDeployment().
+		Helm().
 		DeployMicroservices(
 			ctx,
-			dagger.KubernetesDeploymentDeployMicroservicesOpts{
+			dagger.HelmDeployMicroservicesOpts{
 				HelmfileRefs: helmfileRef,
 				KubeConfig:   kubeConfig,
 				StateValues:  stateValues,
