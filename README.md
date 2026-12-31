@@ -16,12 +16,12 @@ task --taskfile https://raw.githubusercontent.com/stuttgart-things/tasks/refs/he
 <details><summary><b>CREATE KIND CLUSTER w/ DAGGER+ANSIBLE</b></summary>
 
 ```bash
-dagger call -m github.com/stuttgart-things/blueprints/vm \
+dagger call -m github.com/stuttgart-things/blueprints/vm@v4.0.0 \
 execute-ansible \
 --playbooks "sthings.baseos.setup,sthings.container.kind_xplane" \
 --hosts "10.31.103.23" \
---ssh-user=env:SSH_USER \
---ssh-password=env:SSH_PASSWORD \
+--ssh-user=env://SSH_USER \
+--ssh-password=env://SSH_PASSWORD \
 --requirements /tmp/requirements.yaml \
 --progress plain -vv
 ```
@@ -48,7 +48,7 @@ export TASK_X_REMOTE_TASKFILES=1
 task --taskfile https://raw.githubusercontent.com/stuttgart-things/tasks/refs/heads/main/kubernetes/helm.yaml helmfile-operation #apply+crossplane
 
 # OR BY DIRECT DAGGER CALL
-dagger call -m github.com/stuttgart-things/dagger/helm@v0.57.0 helmfile-operation \
+dagger call -m github.com/stuttgart-things/dagger/helm@v1.0.0 helmfile-operation \
   --helmfile-ref "git::https://github.com/stuttgart-things/helm.git@cicd/crossplane.yaml.gotmpl" \
   --operation apply \
   --state-values "version=2.1.3" \
@@ -67,23 +67,23 @@ task --taskfile https://raw.githubusercontent.com/stuttgart-things/tasks/refs/he
 ```
 
 ```bash
-dagger call -m github.com/stuttgart-things/dagger/helm@v0.57.0 \
+dagger call -m github.com/stuttgart-things/dagger/helm@v1.0.0 \
   helmfile-operation \
   --helmfile-ref "git::https://github.com/stuttgart-things/helm.git@infra/openebs.yaml.gotmpl" \
   --operation apply \
   --state-values "namespace=openebs-system,profile=localpv,openebs_volumesnapshots_enabled=false,openebs_csi_node_init_containers_enabled=false,openebs_local_lvm_enabled=false,openebs_local_zfs_enabled=false,openebs_replicated_mayastor_enabled=false" \
-  --kube-config file://~/.kube/config \
+  --kube-config file://$HOME/.kube/config \
   --progress plain -vv
 ```
 
 ```bash
 # DEPLOY TEKTON w/ DAGGER
-dagger call -m github.com/stuttgart-things/dagger/helm@v0.57.0 \
+dagger call -m github.com/stuttgart-things/dagger/helm@v1.0.0 \
   helmfile-operation \
   --helmfile-ref "git::https://github.com/stuttgart-things/helm.git@cicd/tekton.yaml.gotmpl" \
   --operation apply \
   --state-values "namespace=tekton-operator,pipelineNamespace=tekton-pipelines,version=0.77.5" \
-  --kube-config file://~/.kube/config \
+  --kube-config file://$HOME/.kube/config \
   --progress plain -vv
 ```
 
@@ -92,9 +92,10 @@ dagger call -m github.com/stuttgart-things/dagger/helm@v0.57.0 \
 <details><summary><b>ADD LOCAL CLUSTER AS KUBERNETES PROVIDER (FILEBASED)</b></summary>
 
 ```bash
-dagger call -m github.com/stuttgart-things/blueprints/crossplane-configuration add-cluster \
---clusterName=in-cluster \
---kubeconfig-cluster file:///home/sthings/.kube/xplane \ --kubeconfig-crossplane-cluster file:///home/sthings/.kube/xplane \
+dagger call -m github.com/stuttgart-things/blueprints/crossplane-configuration@v4.0.0 add-cluster \
+--cluster-name=in-cluster \
+--kubeconfig-cluster file:///home/sthings/.kube/xplane \
+--kubeconfig-crossplane-cluster file:///home/sthings/.kube/xplane \
 --deploy-to-cluster=false \
 --progress plain \
 -vv export \

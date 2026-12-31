@@ -2,10 +2,10 @@ package main
 
 import (
 	"context"
-	"dagger/dagger/internal/dagger"
+	"dagger/crossplane/internal/dagger"
 )
 
-func (m *Dagger) DeployCrossplaneCRDS(
+func (m *Crossplane) DeployCrossplaneCRDS(
 	ctx context.Context,
 	// +optional
 	// +default="https://github.com/stuttgart-things/helm/cicd/crds/crossplane"
@@ -24,7 +24,7 @@ func (m *Dagger) DeployCrossplaneCRDS(
 		)
 }
 
-func (m *Dagger) DeployCrossplaneChart(
+func (m *Crossplane) DeployCrossplaneChart(
 	ctx context.Context,
 	// +optional
 	// +default="git::https://github.com/stuttgart-things/helm.git@cicd/crossplane.yaml.gotmpl"
@@ -37,10 +37,10 @@ func (m *Dagger) DeployCrossplaneChart(
 	stateValues string,
 ) error {
 	return dag.
-		Helm().
+		HelmBlueprint().
 		DeployMicroservices(
 			ctx,
-			dagger.HelmDeployMicroservicesOpts{
+			dagger.HelmBlueprintDeployMicroservicesOpts{
 				HelmfileRefs: helmfileRef,
 				KubeConfig:   kubeConfig,
 				StateValues:  stateValues,
@@ -48,7 +48,7 @@ func (m *Dagger) DeployCrossplaneChart(
 		)
 }
 
-func (m *Dagger) DeployCrossplane(
+func (m *Crossplane) DeployCrossplane(
 	ctx context.Context,
 	// +optional
 	// +default=true

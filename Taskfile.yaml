@@ -7,9 +7,9 @@ vars:
     sh: if [ $(git rev-parse --abbrev-ref HEAD) != "main" ]; then echo $(git rev-parse --abbrev-ref HEAD); else echo main ; fi
   CROSSPLANE_PACKAGE_REGISTRY: ghcr.io
   DAGGER_CROSSPLANE_MODULE: github.com/stuttgart-things/dagger/crossplane #../dagger/crossplane #github.com/stuttgart-things/dagger/crossplane
-  DAGGER_CROSSPLANE_MODULE_VERSION: v0.59.0
+  DAGGER_CROSSPLANE_MODULE_VERSION: v1.0.0
   BLUEPRINT_CROSSPLANE_MODULE: github.com/stuttgart-things/blueprints/crossplane-configuration
-  BLUEPRINT_CROSSPLANE_MODULE_VERSION: "@v1.40.0"
+  BLUEPRINT_CROSSPLANE_MODULE_VERSION: "@v4.0.0"
 
 includes:
   git:
@@ -77,7 +77,7 @@ tasks:
           --src {{ .SOURCE_FOLDER }}/${CONFIGURATION_PACKAGE_PATH} \
           --progress plain \
           --username={{ .USER }} \
-          --password=env:GITHUB_TOKEN \
+          --password=env://GITHUB_TOKEN \
           --registry={{ .CROSSPLANE_PACKAGE_REGISTRY }} \
           --destination="${IMAGE}:${TAG}"
     vars:
@@ -289,7 +289,7 @@ tasks:
     desc: Manage Crossplane functions and configurations using Dagger Kubernetes module
     vars:
       MODULE: github.com/stuttgart-things/dagger/kubernetes
-      VERSION: v0.57.0
+      VERSION: v1.0.0
       OPERATION:
         sh: |
           if [[ -n "${OPERATION:-}" ]]; then

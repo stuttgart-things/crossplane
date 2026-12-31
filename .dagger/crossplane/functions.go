@@ -2,10 +2,10 @@ package main
 
 import (
 	"context"
-	"dagger/dagger/internal/dagger"
+	"dagger/crossplane/internal/dagger"
 )
 
-func (m *Dagger) DeployFunctions(
+func (m *Crossplane) DeployFunctions(
 	ctx context.Context,
 	// +optional
 	// +default="https://raw.githubusercontent.com/stuttgart-things/crossplane/refs/heads/main/packages/functions/function-auto-ready.yaml,https://raw.githubusercontent.com/stuttgart-things/crossplane/refs/heads/main/packages/functions/function-go-templating.yaml,https://raw.githubusercontent.com/stuttgart-things/crossplane/refs/heads/main/packages/functions/function-kcl.yaml,https://raw.githubusercontent.com/stuttgart-things/crossplane/refs/heads/main/packages/functions/function-patch-and-transform.yaml"
@@ -20,7 +20,7 @@ func (m *Dagger) DeployFunctions(
 		ApplyManifests(
 			ctx,
 			dagger.KubernetesDeploymentApplyManifestsOpts{
-				SourceUrls: sourceURLs,
+				SourceURLs: sourceURLs,
 				KubeConfig: kubeConfig,
 				Namespace:  namespace,
 			},
