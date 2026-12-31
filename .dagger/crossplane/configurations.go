@@ -2,10 +2,10 @@ package main
 
 import (
 	"context"
-	"dagger/dagger/internal/dagger"
+	"dagger/crossplane/internal/dagger"
 )
 
-func (m *Dagger) DeployConfigurations(
+func (m *Crossplane) DeployConfigurations(
 	ctx context.Context,
 	// +optional
 	// +default="https://raw.githubusercontent.com/stuttgart-things/crossplane/refs/heads/main/packages/configurations/volume-claim.yaml,https://raw.githubusercontent.com/stuttgart-things/crossplane/refs/heads/main/packages/configurations/storage-platform.yaml,https://raw.githubusercontent.com/stuttgart-things/crossplane/refs/heads/main/packages/configurations/pipeline-integration.yaml,https://raw.githubusercontent.com/stuttgart-things/crossplane/refs/heads/main/packages/configurations/ansible-run.yaml,https://raw.githubusercontent.com/stuttgart-things/crossplane/refs/heads/main/packages/configurations/cloud-config.yaml"
@@ -20,7 +20,7 @@ func (m *Dagger) DeployConfigurations(
 		ApplyManifests(
 			ctx,
 			dagger.KubernetesDeploymentApplyManifestsOpts{
-				SourceUrls: sourceURLs,
+				SourceURLs: sourceURLs,
 				KubeConfig: kubeConfig,
 				Namespace:  namespace,
 			},

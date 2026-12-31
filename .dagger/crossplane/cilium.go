@@ -2,10 +2,10 @@ package main
 
 import (
 	"context"
-	"dagger/dagger/internal/dagger"
+	"dagger/crossplane/internal/dagger"
 )
 
-func (m *Dagger) DeployCilium(
+func (m *Crossplane) DeployCilium(
 	ctx context.Context,
 	// +optional
 	// +default=true
@@ -35,7 +35,7 @@ func (m *Dagger) DeployCilium(
 	return m.DeployCiliumChart(ctx, helmfileRef, kubeConfig, stateValues)
 }
 
-func (m *Dagger) DeployCiliumChart(
+func (m *Crossplane) DeployCiliumChart(
 	ctx context.Context,
 	// +optional
 	// +default="git::https://github.com/stuttgart-things/helm.git@infra/cilium.yaml.gotmpl"
@@ -48,10 +48,10 @@ func (m *Dagger) DeployCiliumChart(
 	stateValues string,
 ) error {
 	return dag.
-		Helm().
+		HelmBlueprint().
 		DeployMicroservices(
 			ctx,
-			dagger.HelmDeployMicroservicesOpts{
+			dagger.HelmBlueprintDeployMicroservicesOpts{
 				HelmfileRefs: helmfileRef,
 				KubeConfig:   kubeConfig,
 				StateValues:  stateValues,
@@ -59,7 +59,7 @@ func (m *Dagger) DeployCiliumChart(
 		)
 }
 
-func (m *Dagger) DeployCiliumCRDS(
+func (m *Crossplane) DeployCiliumCRDS(
 	ctx context.Context,
 	// +optional
 	// +default="https://github.com/stuttgart-things/helm/infra/crds/cilium"

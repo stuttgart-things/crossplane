@@ -1,0 +1,13 @@
+name = "crossplane"
+engineVersion = "v1.0.0"
+
+[runtime]
+source = "go"
+
+[[dependencies]]
+name = "helm-blueprint"
+source = "github.com/stuttgart-things/blueprints/helm@v4.0.0"
+
+[[dependencies]]
+name = "kubernetes-deployment"
+source = "github.com/stuttgart-things/blueprints/kubernetes-deployment@v4.0.0"
